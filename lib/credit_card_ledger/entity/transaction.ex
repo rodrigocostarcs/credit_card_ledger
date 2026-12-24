@@ -10,7 +10,8 @@ defmodule CreditCardLedger.Entity.Transaction do
 
   schema "transactions" do
     field(:amount, :float)
-    belongs_to(:user, User) #, type: :binary_id) poderia ser assim tbm
+    # , type: :binary_id) poderia ser assim tbm
+    belongs_to(:user, User)
     field(:inserted_at, :naive_datetime)
   end
 
