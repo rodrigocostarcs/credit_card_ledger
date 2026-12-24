@@ -6,6 +6,7 @@ defmodule CreditCardLedger.Entity.User do
 
   schema "users" do
     field(:fullname, :string)
+    field(:credit_limit, :float)
     field(:inserted_at, :naive_datetime)
   end
 
@@ -13,8 +14,8 @@ defmodule CreditCardLedger.Entity.User do
     now = NaiveDateTime.truncate(NaiveDateTime.utc_now(), :second)
 
     %__MODULE__{inserted_at: now}
-    |> cast(params, [:fullname])
-    |> validate_required([:fullname])
+    |> cast(params, [:fullname, :credit_limit])
+    |> validate_required([:fullname, :credit_limit])
     |> apply_changes()
   end
 end

@@ -1,5 +1,5 @@
 defmodule CreditCardLedgerHTTP.Handler do
- @moduledoc false
+  @moduledoc false
   import Plug.Conn
 
   def index(conn) do

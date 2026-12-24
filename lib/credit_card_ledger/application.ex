@@ -5,7 +5,7 @@ defmodule CreditCardLedger.Application do
   require Logger
 
   use Application
-  @http_port 8080
+  @http_port 4001
 
   @impl true
   def start(_type, _args) do
