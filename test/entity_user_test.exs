@@ -1,7 +1,14 @@
 defmodule CreditCardLedger.Entity.UserTest do
+  @moduledoc false
+
   use ExUnit.Case
   alias CreditCardLedger.Entity.User
   alias CreditCardLedger.Repo
+  alias Ecto.Adapters.SQL
+
+  setup do
+    :ok = Sandbox.checkout(Repo)
+  end
 
   test "save a user in the database" do
     params = %{
@@ -9,7 +16,7 @@ defmodule CreditCardLedger.Entity.UserTest do
     }
 
     changeset = User.cast(params)
-    user = Repo.insert(changeset)
+    Repo.insert(changeset)
 
     users = Repo.all(User)
 

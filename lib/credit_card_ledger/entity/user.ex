@@ -10,5 +10,11 @@ defmodule CreditCardLedger.Entity.User do
   end
 
   def cast(params) do
+    now = NaiveDateTime.truncate(NaiveDateTime.utc_now(), :second)
+
+    %__MODULE__{inserted_at: now}
+    |> cast(params, [:fullname])
+    |> validate_required([:fullname])
+    |> apply_changes()
   end
 end
