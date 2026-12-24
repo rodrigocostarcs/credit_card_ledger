@@ -13,7 +13,9 @@ defmodule CreditCardLedger.Application do
 
     children = [
       CreditCardLedger.Repo,
-      {Plug.Cowboy, scheme: :http, plug: CreditCardLedgerHTTP.Router, options: [port: @http_port]}
+      {Plug.Cowboy,
+       scheme: :http, plug: CreditCardLedgerHTTP.Router, options: [port: @http_port]},
+      CreditCardLedger.SafeTransaction
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

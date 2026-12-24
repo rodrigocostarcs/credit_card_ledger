@@ -8,7 +8,7 @@ defmodule CreditCardLedger.Transaction do
   def add_transaction(user_id, amount) do
     with user = %User{} <- Repo.get(User, user_id),
          used_limit <- get_available_limit(user) do
-      case (used_limit + amount) <= user.credit_limit do
+      case used_limit + amount <= user.credit_limit do
         true -> Transaction.cast(%{amount: amount}, user) |> Repo.insert()
         false -> :error
       end
@@ -16,7 +16,7 @@ defmodule CreditCardLedger.Transaction do
   end
 
   defp get_available_limit(%{id: user_id}) do
-    from(t in Transaction, where: t.user_id == ^user_id, select: coalesce( sum(t.amount), 0.0))
+    from(t in Transaction, where: t.user_id == ^user_id, select: coalesce(sum(t.amount), 0.0))
     |> Repo.all()
     |> case do
       [number] -> number
